@@ -1,11 +1,107 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>KENZZ STUDIO — Template Hub</title>
+<style>
+:root{--gold:#e2bd55;--gold2:#ffdf79;--ink:#080809;--panel:#141416;--muted:#bcb9b1}
+*{box-sizing:border-box}
+body{margin:0;color:#fff;background:#090909;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0,#59440f 0,#211a08 28%,#090909 72%);opacity:.95}
+.app{width:min(100%,760px);margin:auto;padding:22px 15px 40px}
+.top{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
+.brand{flex:1;text-align:center;font-weight:950;font-style:italic;letter-spacing:2px;font-size:clamp(24px,6vw,39px);color:var(--gold2);text-shadow:0 2px 0 #60440b,0 0 22px #e2bd5555}
+.brand small{display:block;font-size:10px;letter-spacing:5px;color:#fff;font-style:normal;margin-top:1px}
+.menu{border:1px solid var(--gold);border-radius:8px;padding:8px 11px;background:#17140d;color:var(--gold2);font-weight:800}
+.searchbar{display:flex;gap:8px;align-items:center;border:1.5px solid #e6d08a;border-radius:18px;background:#111113;padding:5px 7px 5px 14px;box-shadow:0 0 16px #d4a72b20}
+.searchbar span{font-size:20px;color:#e7d18c}
+.searchbar input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;font-size:15px;padding:9px 3px}
+.searchbar button{border:0;border-radius:12px;padding:10px 17px;background:linear-gradient(135deg,#f4d777,#a77b1d);font-weight:900;color:#171108}
+.tagline{text-align:center;letter-spacing:2px;font-size:11px;font-weight:800;color:#eee;margin:19px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{position:relative;min-height:195px;border:1.5px solid #e1c66c;border-radius:27px;padding:19px 16px 16px;background:linear-gradient(145deg,#202024,#111113 65%,#191714);box-shadow:inset 0 0 0 2px #ffffff0a,0 7px 22px #0008;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.tile:active{transform:scale(.98)}
+.tile:after{content:"";position:absolute;right:-28px;bottom:4px;width:95px;height:18px;transform:rotate(-43deg);background:linear-gradient(90deg,#7d5b14,#ffdb62,#8a6417);border:1px solid #f8dc80}
+.count{position:absolute;right:14px;top:15px;border:1px solid #eee;border-radius:18px;padding:5px 10px;font-size:11px;font-weight:900;background:#080809}
+.ico{height:58px;width:58px;border:1px solid var(--gold);border-radius:19px;display:grid;place-items:center;color:var(--gold2);font-size:27px;margin-bottom:53px;background:linear-gradient(145deg,#272216,#0b0b0c);box-shadow:0 0 12px #e2bd5520}
+.tile h2{font-size:21px;line-height:1.1;margin:0 0 8px;font-weight:950;letter-spacing:-.5px}
+.tile p{margin:0;color:#e0ded9;font-size:12px;line-height:1.35;max-width:95%}
+.tile.wide{grid-column:1/-1;min-height:125px;padding-left:105px}
+.tile.wide .ico{position:absolute;left:18px;top:20px;margin:0}
+.tile.wide h2{margin-top:10px}
+.tile.wide .count{right:18px}
+.notice{display:none;margin:18px 2px 0;padding:14px;border:1px solid #80652a;border-radius:14px;background:#14130f}
+.notice.show{display:block}
+.notice strong{color:var(--gold2)}
+.notice p{font-size:13px;color:#ddd;overflow-wrap:anywhere}
+.notice button{border:1px solid var(--gold);border-radius:10px;background:#211b0d;color:var(--gold2);padding:8px 12px;font-weight:800}
+.footer{text-align:center;color:#817b6e;font-size:10px;letter-spacing:2px;margin:24px 0 0}
+@media(min-width:600px){.tile{min-height:215px;padding:22px}.ico{margin-bottom:64px}.tile h2{font-size:24px}.tile p{font-size:14px}.grid{gap:18px}}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand">KENZZ STUDIO<small>CREATIVE TEMPLATE HUB</small></div>
+    <button class="menu" id="menuBtn">MENU</button>
+  </header>
+  <form class="searchbar" id="searchForm">
+    <span>⌕</span>
+    <input id="searchInput" type="search" placeholder="Cari template..." aria-label="Cari template">
+    <button type="submit">Cari</button>
+  </form>
+  <div class="tagline">100+ TEMPLATE SIAP PAKAI • HD EXPORT</div>
+
+  <section class="grid" id="catalog">
+    <article class="tile" data-name="QRIS" data-desc="Tempel dan atur QRIS custom">
+      <span class="count">18+ Tpl</span><div class="ico">▦</div>
+      <h2>QRIS</h2><p>Tempel &amp; atur QRIS custom</p>
+    </article>
+    <article class="tile" data-name="Nick FF" data-desc="Scale dan buat nick profil FF">
+      <span class="count">13 Tpl</span><div class="ico">⚔</div>
+      <h2>Nick FF</h2><p>Scale &amp; buat nick profil FF</p>
+    </article>
+    <article class="tile" data-name="Poster" data-desc="Poster profil dan contact">
+      <span class="count">10 Tpl</span><div class="ico">✧</div>
+      <h2>Poster</h2><p>Poster profil &amp; contact</p>
+    </article>
+    <article class="tile" data-name="Logo" data-desc="Logo store 3D anime">
+      <span class="count">10 Tpl</span><div class="ico">✿</div>
+      <h2>Logo</h2><p>Logo store 3D anime</p>
+    </article>
+    <article class="tile" data-name="Poster FT" data-desc="Fast Tournament FF">
+      <span class="count">13 Tpl</span><div class="ico">♜</div>
+      <h2>Poster FT</h2><p>Fast Tournament FF</p>
+    </article>
+    <article class="tile" data-name="Banner" data-desc="Banner store 16:9 anime">
+      <span class="count">30 Tpl</span><div class="ico">▧</div>
+      <h2>Banner</h2><p>Banner store 16:9 anime</p>
+    </article>
+    <article class="tile wide" data-name="Logo Rekber" data-desc="List fee rekber dan kontak">
+      <span class="count">6 Tpl</span><div class="ico">♢</div>
+      <h2>Logo Rekber</h2><p>List fee rekber &amp; kontak (semua teks bebas)</p>
+    </article>
+    <article class="tile wide" data-name="Logo Testimoni" data-desc="Template testimoni pelanggan">
+      <span class="count">5 Tpl</span><div class="ico">☆</div>
+      <h2>Logo Testimoni</h2><p>Template testimoni pelanggan</p>
+    </article>
+  </section>
+  <section class="notice" id="notice">
+    <strong id="noticeTitle">Kategori dipilih</strong>
+    <p id="noticeText"></p>
+    <button id="closeNotice">Tutup</button>
+  </section>
+  <div class="footer">KENZZ STUDIO • BLACK &amp; GOLD EDITION</div>
+</main>
+<script>
+const cards=[...document.querySelectorAll('.tile')],notice=document.getElementById('notice');
+function choose(card){document.getElementById('noticeTitle').textContent=card.dataset.name;document.getElementById('noticeText').textContent=card.dataset.desc+'. Template kategori ini siap dikembangkan dengan editor dan pilihan desain.';notice.classList.add('show');notice.scrollIntoView({behavior:'smooth',block:'nearest'});}
+cards.forEach(c=>c.addEventListener('click',()=>choose(c)));
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('searchInput').value.trim().toLowerCase();let shown=0;cards.forEach(c=>{const ok=!q||c.dataset.name.toLowerCase().includes(q)||c.dataset.desc.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++;});notice.classList.add('show');document.getElementById('noticeTitle').textContent='Hasil pencarian';document.getElementById('noticeText').textContent=q?(shown?shown+' kategori ditemukan.':'Kategori tidak ditemukan.'):'Menampilkan semua kategori.';});
+document.getElementById('closeNotice').addEventListener('click',()=>notice.classList.remove('show'));
+document.getElementById('menuBtn').addEventListener('click',()=>{document.getElementById('searchInput').value='';cards.forEach(c=>c.style.display='');notice.classList.add('show');document.getElementById('noticeTitle').textContent='KENZZ STUDIO';document.getElementById('noticeText').textContent='Pilih salah satu kategori template untuk melihat detail.';});
+</script>
 </body>
 </html>
